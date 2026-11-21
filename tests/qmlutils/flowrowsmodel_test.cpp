@@ -220,6 +220,46 @@ TEST(FlowRowsModelTest, VolatileRoleChangeDoesNotResetTheModel)
     EXPECT_FALSE(roles.contains(FlowRowsModel::ChipsRole));
 }
 
+TEST(FlowRowsModelTest, VolatileRoleChangeWhileRebuildPendingIsLeftToTheRebuild)
+{
+    FakeChipModel source;
+    source.setEntries(makeEntries(30));
+
+    FlowRowsModel rows;
+    configure(&rows, &source);
+    ASSERT_GT(chipsOf(rows, 0).size(), 2);
+
+    int notifications = 0;
+    bool sawInvalidState = false;
+    QObject::connect(&rows, &QAbstractItemModel::dataChanged, &rows,
+                     [&](const QModelIndex& first, const QModelIndex& last)
+                     {
+                         ++notifications;
+                         for (int row = first.row(); row <= last.row(); ++row)
+                         {
+                             for (const QVariant& state : statesOf(rows, row))
+                             {
+                                 sawInvalidState |= !state.toMap().value("selected").isValid();
+                             }
+                         }
+                     });
+
+    source.setEntries(makeEntries(2));
+    source.setSelected(1, true);
+
+    EXPECT_EQ(notifications, 0);
+    EXPECT_FALSE(sawInvalidState);
+
+    flush();
+
+    ASSERT_EQ(rows.itemCount(), 2);
+    ASSERT_EQ(rows.rowCount(), 1);
+    const QVariantList states = statesOf(rows, 0);
+    ASSERT_EQ(states.size(), 2);
+    EXPECT_FALSE(states.at(0).toMap().value("selected").toBool());
+    EXPECT_TRUE(states.at(1).toMap().value("selected").toBool());
+}
+
 TEST(FlowRowsModelTest, MeasuredRoleChangeRebuildsTheLayout)
 {
     FakeChipModel source;

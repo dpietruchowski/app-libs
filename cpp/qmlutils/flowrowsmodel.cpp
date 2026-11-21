@@ -380,6 +380,9 @@ void FlowRowsModel::rebuild()
 void FlowRowsModel::onSourceDataChanged(const QModelIndex& topLeft, const QModelIndex& bottomRight,
                                         const QList<int>& roles)
 {
+    if (m_rebuildScheduled)
+        return;
+
     if (affectsMeasurement(roles))
     {
         scheduleRebuild();
