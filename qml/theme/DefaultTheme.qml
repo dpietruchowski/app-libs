@@ -688,6 +688,7 @@ QtObject {
         readonly property string home: "qrc:/Themed/Icons/home.svg"
         readonly property string list: "qrc:/Themed/Icons/list.svg"
         readonly property string deck: "qrc:/Themed/Icons/deck.svg"
+        readonly property string book: "qrc:/Themed/Icons/book.svg"
         readonly property string send: "qrc:/Themed/Icons/send.svg"
         readonly property string stop: "qrc:/Themed/Icons/stop.svg"
         readonly property string chat: "qrc:/Themed/Icons/chat.svg"
