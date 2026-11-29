@@ -8,6 +8,7 @@ class KeyboardInsetProvider : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(int bottom READ bottom NOTIFY bottomChanged)
+    Q_PROPERTY(bool softKeyboard READ softKeyboard CONSTANT)
     Q_PROPERTY(int rememberedHeight READ rememberedHeight WRITE setRememberedHeight NOTIFY
                    rememberedHeightChanged)
 
@@ -16,6 +17,7 @@ public:
     ~KeyboardInsetProvider() override;
 
     int bottom() const { return m_bottom; }
+    bool softKeyboard() const;
     int rememberedHeight() const { return m_rememberedHeight; }
     void setRememberedHeight(int height);
 

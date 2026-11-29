@@ -116,6 +116,15 @@ KeyboardInsetProvider::~KeyboardInsetProvider()
 #endif
 }
 
+bool KeyboardInsetProvider::softKeyboard() const
+{
+#ifdef Q_OS_ANDROID
+    return true;
+#else
+    return false;
+#endif
+}
+
 void KeyboardInsetProvider::refreshImeInset()
 {
 #ifdef Q_OS_ANDROID
