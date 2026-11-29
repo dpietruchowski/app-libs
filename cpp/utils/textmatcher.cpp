@@ -18,19 +18,75 @@ QString TextMatcher::removePunctuation(const QString& text)
     return cleaned;
 }
 
+namespace
+{
+QStringView baseLetters(QChar c)
+{
+    switch (c.unicode())
+    {
+        case u'ł':
+        case u'ŀ':
+            return u"l";
+        case u'Ł':
+        case u'Ŀ':
+            return u"L";
+        case u'ø':
+            return u"o";
+        case u'Ø':
+            return u"O";
+        case u'đ':
+            return u"d";
+        case u'Đ':
+            return u"D";
+        case u'ħ':
+            return u"h";
+        case u'Ħ':
+            return u"H";
+        case u'ŧ':
+            return u"t";
+        case u'Ŧ':
+            return u"T";
+        case u'ı':
+            return u"i";
+        case u'æ':
+            return u"ae";
+        case u'Æ':
+            return u"AE";
+        case u'œ':
+            return u"oe";
+        case u'Œ':
+            return u"OE";
+        case u'ß':
+            return u"ss";
+        case u'ẞ':
+            return u"SS";
+        default:
+            return {};
+    }
+}
+
+bool isMark(QChar c)
+{
+    const QChar::Category category = c.category();
+    return category == QChar::Mark_NonSpacing || category == QChar::Mark_SpacingCombining
+        || category == QChar::Mark_Enclosing;
+}
+}
+
 QString TextMatcher::foldAccents(const QString& text)
 {
-    QString decomposed = text.normalized(QString::NormalizationForm_D);
+    const QString decomposed = text.normalized(QString::NormalizationForm_D);
     QString result;
     result.reserve(decomposed.size());
     for (QChar c : decomposed)
     {
-        QChar::Category category = c.category();
-        if (category != QChar::Mark_NonSpacing && category != QChar::Mark_SpacingCombining
-            && category != QChar::Mark_Enclosing)
-        {
+        if (isMark(c))
+            continue;
+        const QStringView base = baseLetters(c);
+        if (base.isEmpty())
             result.append(c);
-        }
+        else
+            result.append(base);
     }
     return result;
 }
