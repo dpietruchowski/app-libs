@@ -6,13 +6,14 @@ Rectangle {
     id: control
 
     property string text: ""
+    property string iconSource: ""
     property bool selected: false
     property color tone: Theme.colors.primary
 
     signal clicked()
 
-    implicitWidth: label.implicitWidth + Theme.chip.horizontalPadding * 2
-    implicitHeight: label.implicitHeight + Theme.chip.verticalPadding * 2
+    implicitWidth: content.implicitWidth + Theme.chip.horizontalPadding * 2
+    implicitHeight: content.implicitHeight + Theme.chip.verticalPadding * 2
     radius: Theme.chip.radius
     opacity: control.enabled ? 1.0 : Theme.chip.disabledOpacity
 
@@ -39,13 +40,27 @@ Rectangle {
     Behavior on border.width { NumberAnimation { duration: Theme.chip.animationDuration } }
     Behavior on opacity { NumberAnimation { duration: Theme.chip.animationDuration } }
 
-    Text {
-        id: label
+    Row {
+        id: content
         anchors.centerIn: parent
-        text: control.text
-        color: control.selected ? Theme.colors.textPrimary : Theme.colors.textSecondary
-        font.pixelSize: Theme.chip.fontSize
-        font.bold: control.selected
+        spacing: Theme.chip.iconSpacing
+
+        ThemedIcon {
+            visible: control.iconSource !== ""
+            anchors.verticalCenter: parent.verticalCenter
+            width: Theme.chip.iconSize
+            height: Theme.chip.iconSize
+            svgSource: control.iconSource
+            color: label.color
+        }
+
+        Text {
+            id: label
+            text: control.text
+            color: control.selected ? Theme.colors.textPrimary : Theme.colors.textSecondary
+            font.pixelSize: Theme.chip.fontSize
+            font.bold: control.selected
+        }
     }
 
     MouseArea {

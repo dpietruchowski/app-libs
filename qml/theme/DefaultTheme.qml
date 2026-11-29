@@ -341,6 +341,8 @@ QtObject {
         readonly property int verticalPadding: theme.padding.small
         readonly property int radius: theme.radius.full
         readonly property int fontSize: theme.fontSize.normal
+        readonly property int iconSize: theme.fontSize.normal
+        readonly property int iconSpacing: theme.spacing.xSmall
         readonly property int borderWidth: theme.border.thin
         readonly property int selectedBorderWidth: theme.border.medium
         readonly property real selectedTint: 0.14
@@ -674,6 +676,7 @@ QtObject {
         readonly property string search: "qrc:/Themed/Icons/search.svg"
         readonly property string close: "qrc:/Themed/Icons/close.svg"
         readonly property string menu: "qrc:/Themed/Icons/menu.svg"
+        readonly property string textLines: "qrc:/Themed/Icons/menu.svg"
         readonly property string more: "qrc:/Themed/Icons/more-vertical.svg"
         readonly property string user: "qrc:/Themed/Icons/user.svg"
         readonly property string settings: "qrc:/Themed/Icons/settings.svg"
