@@ -7,6 +7,8 @@ struct TextSpan
 {
     qsizetype start = 0;
     qsizetype length = 0;
+
+    bool operator==(const TextSpan&) const = default;
 };
 
 class TextMatcher final
